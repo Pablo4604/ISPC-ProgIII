@@ -58,13 +58,13 @@ class RequestPasswordResetView(APIView):
 
             # Se genera el nuevo código y se calcula su expiración.
             code = OTPCode.generate_code()
-            expires_at = timezone.now() + timedelta(minutes=10)
+            expired_at = timezone.now() + timedelta(minutes=10)
 
             # Se guarda el OTP en la base de datos.
             OTPCode.objects.create(
                 user=user,
                 code=code,
-                expires_at=expires_at
+                expired_at=expired_at
             )
 
             # Se simula el envío por email imprimiendo en consola.

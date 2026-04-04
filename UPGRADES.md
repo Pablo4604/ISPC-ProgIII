@@ -153,7 +153,7 @@ POST /api/password-reset/confirm/  → cambia la contraseña
 1. El serializer valida que el usuario existe
 2. Invalida códigos anteriores del mismo usuario
 3. Genera un código nuevo con `OTPCode.generate_code()`
-4. Calcula `expires_at` = ahora + 10 minutos
+4. Calcula `expired_at` = ahora + 10 minutos
 5. Guarda el `OTPCode` en la base de datos
 6. Imprime el código en consola (simulando envío por email)
 
@@ -186,3 +186,4 @@ Tres rutas nuevas para los endpoints del flujo OTP.
 | POST   | `/api/password-reset/request/`   | Solicitar código OTP           |
 | POST   | `/api/password-reset/verify/`    | Verificar código OTP           |
 | POST   | `/api/password-reset/confirm/`   | Confirmar nueva contraseña     |
+
