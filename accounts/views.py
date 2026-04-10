@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -126,3 +126,16 @@ class ConfirmPasswordResetView(APIView):
         
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
+class ProfileView(APIView):
+    """
+    Endpoint de perfil. A diferencia de los endpoints públicos,
+    este requiere autenticación JWT. DRF verifica automáticamente
+    el token del header Authorization antes de ejecutar el método get().
+    Si el token es inválido o no existe, responde 401 automáticamente.
+    """
+    permission_classes = (IsAuthenticated,)
+
+    def get(self, request):
+        # request.user contiene el usuario autenticado
+        # Django lo resuelve automáticamente desde el token JWT
+        return Response(UserSerializer(request.user).data)

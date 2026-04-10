@@ -187,3 +187,34 @@ Tres rutas nuevas para los endpoints del flujo OTP.
 | POST   | `/api/password-reset/verify/`    | Verificar código OTP           |
 | POST   | `/api/password-reset/confirm/`   | Confirmar nueva contraseña     |
 
+## Mejora 5 — Endpoint de perfil
+
+### Archivos modificados
+`accounts/views.py`
+`accounts/urls.py`
+
+### ¿Qué se agregó?
+Se creó el endpoint `GET /api/profile/` que devuelve los datos
+del usuario autenticado. A diferencia de los endpoints públicos
+que usan `AllowAny`, este usa `IsAuthenticated` — el permiso
+por defecto de DRF configurado en `settings.py` con
+`JWTAuthentication`.
+
+### ¿Cómo funciona la autenticación?
+Django verifica automáticamente el token JWT del header
+`Authorization: Bearer <token>` antes de ejecutar el método
+`get()`. Si el token es válido, `request.user` contiene el
+usuario autenticado. Si no existe o es inválido, DRF responde
+automáticamente con 401.
+
+### Endpoints completos del proyecto
+
+| Método | URL                              | Auth     | Descripción                |
+|--------|----------------------------------|----------|----------------------------|
+| POST   | `/api/register/`                 | Pública  | Registro de usuario        |
+| POST   | `/api/login/`                    | Pública  | Login — devuelve JWT       |
+| POST   | `/api/password-reset/request/`   | Pública  | Solicitar código OTP       |
+| POST   | `/api/password-reset/verify/`    | Pública  | Verificar código OTP       |
+| POST   | `/api/password-reset/confirm/`   | Pública  | Confirmar nueva contraseña |
+| GET    | `/api/profile/`                  | JWT      | Datos del usuario          |
+
